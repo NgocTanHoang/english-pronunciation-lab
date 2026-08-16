@@ -448,6 +448,22 @@ class AudioService {
     }
   }
 
+  public playRecordedAudio(blob: Blob, onEnded?: () => void): HTMLAudioElement {
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    audio.onended = () => {
+      URL.revokeObjectURL(url);
+      if (onEnded) onEnded();
+    };
+    audio.onerror = (e) => {
+      console.warn('Playback error:', e);
+      URL.revokeObjectURL(url);
+      if (onEnded) onEnded();
+    };
+    audio.play().catch((e) => console.warn('Play recorded audio failed:', e));
+    return audio;
+  }
+
   // Live Web Speech Recognition for speech transcription
   public recordAndRecognizeSpeech(
     accent: AccentType = 'UK',
