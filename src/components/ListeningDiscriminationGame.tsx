@@ -218,22 +218,50 @@ export const ListeningDiscriminationGame: React.FC<ListeningDiscriminationGamePr
               {currentPair.vietnameseNote}
             </p>
 
-            {/* Side-by-side pronunciation buttons */}
-            <div className="flex items-center gap-3 pt-2">
-              <button
-                onClick={() => audioService.speak(currentPair.wordA, accent)}
-                className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition font-medium shadow-2xs"
-              >
-                <Volume2 className="w-3.5 h-3.5 text-blue-600" />
-                <span>Nghe lại 1: {currentPair.wordA}</span>
-              </button>
-              <button
-                onClick={() => audioService.speak(currentPair.wordB, accent)}
-                className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1.5 transition font-medium shadow-2xs"
-              >
-                <Volume2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Nghe lại 2: {currentPair.wordB}</span>
-              </button>
+            {/* Side-by-side pronunciation buttons with both isolated phoneme and words */}
+            <div className="pt-2 space-y-2">
+              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                Nghe so sánh đối chiếu:
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {/* Sound A / Word A */}
+                <div className="flex items-center gap-1.5 bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
+                  <button
+                    onClick={() => audioService.playPhonemeSound(currentPair.soundA, accent)}
+                    title={`Nghe âm vị ${currentPair.soundA}`}
+                    className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white font-serif font-bold text-xs flex items-center gap-1 transition"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    <span>{currentPair.soundA}</span>
+                  </button>
+                  <button
+                    onClick={() => audioService.speak(currentPair.wordA, accent)}
+                    title={`Nghe từ ${currentPair.wordA}`}
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 transition"
+                  >
+                    <span>Từ: {currentPair.wordA}</span>
+                  </button>
+                </div>
+
+                {/* Sound B / Word B */}
+                <div className="flex items-center gap-1.5 bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
+                  <button
+                    onClick={() => audioService.playPhonemeSound(currentPair.soundB, accent)}
+                    title={`Nghe âm vị ${currentPair.soundB}`}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-serif font-bold text-xs flex items-center gap-1 transition"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    <span>{currentPair.soundB}</span>
+                  </button>
+                  <button
+                    onClick={() => audioService.speak(currentPair.wordB, accent)}
+                    title={`Nghe từ ${currentPair.wordB}`}
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 transition"
+                  >
+                    <span>Từ: {currentPair.wordB}</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}

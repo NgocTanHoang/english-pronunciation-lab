@@ -107,15 +107,26 @@ export const SpacedRepetitionView: React.FC<SpacedRepetitionViewProps> = ({ acce
               )}
             </div>
 
-            {/* Audio Button */}
-            <div className="w-full flex justify-center">
+            {/* Audio Buttons */}
+            <div className="w-full flex flex-wrap items-center justify-center gap-2">
               <button
-                id="btn-play-srs-audio"
-                onClick={handlePlayAudio}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition shadow-xs"
+                id="btn-play-srs-phoneme"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  audioService.playPhonemeSound(activeCard.ipa, accent);
+                }}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition shadow-xs"
               >
-                <Volume2 className="w-4 h-4" />
-                <span>Nghe từ mẫu: "{activeCard.sampleAudioText}"</span>
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>Nghe âm vị: <strong className="font-serif text-sm">{activeCard.ipa}</strong></span>
+              </button>
+
+              <button
+                id="btn-play-srs-word"
+                onClick={handlePlayAudio}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs font-semibold transition border border-slate-200"
+              >
+                <span>🗣️ Từ mẫu: "{activeCard.sampleAudioText}"</span>
               </button>
             </div>
           </div>

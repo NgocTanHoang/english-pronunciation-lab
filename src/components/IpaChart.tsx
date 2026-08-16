@@ -13,14 +13,34 @@ export const IpaChart: React.FC<IpaChartProps> = ({ accent, onSelectPhoneme }) =
   const [filterVoicing, setFilterVoicing] = useState<'all' | 'voiced' | 'voiceless'>('all');
   const [filterDifficulty, setFilterDifficulty] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<'all' | 'vowels' | 'consonants'>('all');
+  const [playingPhonemeId, setPlayingPhonemeId] = useState<string | null>(null);
 
   const monophthongs = PHONEMES_DATA.filter((p) => p.category === 'monophthong');
   const diphthongs = PHONEMES_DATA.filter((p) => p.category === 'diphthong');
   const consonants = PHONEMES_DATA.filter((p) => p.category === 'consonant');
 
-  const handleQuickPlay = (e: React.MouseEvent, phoneme: PhonemeData) => {
+  const handlePlayIsolatedSound = (e: React.MouseEvent, phoneme: PhonemeData) => {
     e.stopPropagation();
-    audioService.speak(phoneme.audioSampleWord, accent);
+    setPlayingPhonemeId(phoneme.id);
+    audioService.playPhonemeSound(
+      phoneme.id,
+      accent,
+      0.9,
+      undefined,
+      () => setPlayingPhonemeId(null)
+    );
+  };
+
+  const handlePlaySampleWord = (e: React.MouseEvent, phoneme: PhonemeData) => {
+    e.stopPropagation();
+    setPlayingPhonemeId(phoneme.id);
+    audioService.speak(
+      phoneme.audioSampleWord,
+      accent,
+      0.9,
+      undefined,
+      () => setPlayingPhonemeId(null)
+    );
   };
 
   const matchesFilter = (p: PhonemeData) => {
@@ -41,7 +61,7 @@ export const IpaChart: React.FC<IpaChartProps> = ({ accent, onSelectPhoneme }) =
             </span>
           </div>
           <p className="text-xs text-slate-600 mt-1">
-            Nhấn vào bất kỳ ký hiệu âm vị nào để xem khẩu hình mặt cắt Sagittal, nghe audio và mẹo sửa lỗi đặc trị người Việt.
+            Nhấn trực tiếp vào <strong>ký hiệu âm vị</strong> để nghe <strong>âm vị cô lập</strong>; nhấn vào <strong>từ mẫu</strong> để nghe từ ví dụ; hoặc nhấn vào thẻ để mở bảng hướng dẫn chi tiết & khẩu hình Sagittal.
           </p>
         </div>
 
@@ -134,8 +154,10 @@ export const IpaChart: React.FC<IpaChartProps> = ({ accent, onSelectPhoneme }) =
                   key={p.id}
                   phoneme={p}
                   accent={accent}
+                  isPlayingThisSound={playingPhonemeId === p.id}
                   onSelect={() => onSelectPhoneme(p)}
-                  onQuickPlay={(e) => handleQuickPlay(e, p)}
+                  onPlayIsolatedSound={(e) => handlePlayIsolatedSound(e, p)}
+                  onPlaySampleWord={(e) => handlePlaySampleWord(e, p)}
                 />
               ))}
             </div>
@@ -152,8 +174,10 @@ export const IpaChart: React.FC<IpaChartProps> = ({ accent, onSelectPhoneme }) =
                   key={p.id}
                   phoneme={p}
                   accent={accent}
+                  isPlayingThisSound={playingPhonemeId === p.id}
                   onSelect={() => onSelectPhoneme(p)}
-                  onQuickPlay={(e) => handleQuickPlay(e, p)}
+                  onPlayIsolatedSound={(e) => handlePlayIsolatedSound(e, p)}
+                  onPlaySampleWord={(e) => handlePlaySampleWord(e, p)}
                 />
               ))}
             </div>
@@ -178,8 +202,10 @@ export const IpaChart: React.FC<IpaChartProps> = ({ accent, onSelectPhoneme }) =
                 key={p.id}
                 phoneme={p}
                 accent={accent}
+                isPlayingThisSound={playingPhonemeId === p.id}
                 onSelect={() => onSelectPhoneme(p)}
-                onQuickPlay={(e) => handleQuickPlay(e, p)}
+                onPlayIsolatedSound={(e) => handlePlayIsolatedSound(e, p)}
+                onPlaySampleWord={(e) => handlePlaySampleWord(e, p)}
               />
             ))}
           </div>
@@ -193,10 +219,18 @@ interface PhonemeCardProps {
   phoneme: PhonemeData;
   accent: AccentType;
   onSelect: () => void;
-  onQuickPlay: (e: React.MouseEvent) => void;
+  onPlayIsolatedSound: (e: React.MouseEvent) => void;
+  onPlaySampleWord: (e: React.MouseEvent) => void;
+  isPlayingThisSound?: boolean;
 }
 
-const PhonemeCard: React.FC<PhonemeCardProps> = ({ phoneme, onSelect, onQuickPlay }) => {
+const PhonemeCard: React.FC<PhonemeCardProps> = ({
+  phoneme,
+  onSelect,
+  onPlayIsolatedSound,
+  onPlaySampleWord,
+  isPlayingThisSound,
+}) => {
   const isVoiced = phoneme.voicing === 'voiced';
 
   return (
@@ -204,7 +238,9 @@ const PhonemeCard: React.FC<PhonemeCardProps> = ({ phoneme, onSelect, onQuickPla
       id={`ipa-card-${phoneme.id}`}
       onClick={onSelect}
       className={`group relative bg-white hover:bg-blue-50/40 border rounded-xl p-3 cursor-pointer transition-all duration-150 shadow-xs flex flex-col justify-between select-none ${
-        isVoiced
+        isPlayingThisSound
+          ? 'ring-2 ring-blue-500 border-blue-500 bg-blue-50/50'
+          : isVoiced
           ? 'border-gray-200 hover:border-emerald-500'
           : 'border-gray-200 hover:border-amber-500'
       }`}
@@ -226,27 +262,50 @@ const PhonemeCard: React.FC<PhonemeCardProps> = ({ phoneme, onSelect, onQuickPla
         )}
       </div>
 
-      {/* Center IPA Symbol */}
-      <div className="py-2 text-center">
-        <div className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 group-hover:text-blue-600 group-hover:scale-105 transition duration-150">
+      {/* Center IPA Symbol - click to play isolated sound directly */}
+      <div className="py-2 text-center relative">
+        <button
+          type="button"
+          onClick={onPlayIsolatedSound}
+          title="Nhấn để nghe riêng âm vị này"
+          className="inline-block relative text-2xl sm:text-3xl font-serif font-bold text-slate-900 group-hover:text-blue-600 hover:scale-110 active:scale-95 transition duration-150 px-2 py-0.5 rounded-lg hover:bg-blue-100/60"
+        >
           {phoneme.symbol}
-        </div>
-        <div className="text-xs text-blue-600 font-semibold mt-1">
-          {phoneme.audioSampleWord}
+          <span className="absolute -top-1 -right-2 opacity-0 group-hover:opacity-100 text-[9px] bg-blue-600 text-white font-sans px-1 rounded font-normal transition">
+            Âm
+          </span>
+        </button>
+
+        {/* Sample word button */}
+        <div className="mt-1">
+          <button
+            type="button"
+            onClick={onPlaySampleWord}
+            title={`Nghe từ mẫu: "${phoneme.audioSampleWord}"`}
+            className="text-xs text-blue-600 hover:text-blue-800 hover:underline font-semibold bg-blue-50/70 hover:bg-blue-100/80 px-2 py-0.5 rounded-md transition"
+          >
+            🗣️ {phoneme.audioSampleWord}
+          </button>
         </div>
       </div>
 
-      {/* Bottom Sample word & Audio trigger */}
+      {/* Bottom Sample word & Audio trigger buttons */}
       <div className="flex items-center justify-between pt-2 border-t border-gray-100 text-[11px] text-slate-500">
-        <span className="truncate max-w-[80px] font-medium">{phoneme.vietnameseName.split('(')[0]}</span>
-        <button
-          id={`play-sound-${phoneme.id}`}
-          onClick={onQuickPlay}
-          title="Nghe phát âm"
-          className="p-1 rounded-md bg-slate-100 group-hover:bg-blue-600 text-slate-600 group-hover:text-white transition"
-        >
-          <Volume2 className="w-3.5 h-3.5" />
-        </button>
+        <span className="truncate max-w-[70px] font-medium" title={phoneme.vietnameseName}>
+          {phoneme.vietnameseName.split('(')[0].replace('Nguyên âm đơn ', '').replace('Nguyên âm đôi ', '')}
+        </span>
+
+        <div className="flex items-center gap-1">
+          <button
+            id={`play-sound-isolated-${phoneme.id}`}
+            onClick={onPlayIsolatedSound}
+            title="Nghe âm vị cô lập"
+            className="p-1 rounded-md bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white transition shadow-2xs font-mono text-[10px] font-bold flex items-center gap-0.5"
+          >
+            <Volume2 className="w-3 h-3" />
+            <span>Âm</span>
+          </button>
+        </div>
       </div>
     </div>
   );

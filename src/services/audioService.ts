@@ -1,5 +1,224 @@
 import { AccentType } from '../types';
 
+export const PHONEME_AUDIO_MAP: Record<
+  string,
+  {
+    isolatedPrompt: string;
+    rate?: number;
+    description: string;
+    formants?: [number, number, number];
+  }
+> = {
+  // Monophthongs (12)
+  'p-i-long': { isolatedPrompt: 'ee', rate: 0.7, formants: [280, 2250, 2900], description: 'Âm /iː/ dài' },
+  '/iː/': { isolatedPrompt: 'ee', rate: 0.7, formants: [280, 2250, 2900], description: 'Âm /iː/ dài' },
+  'iː': { isolatedPrompt: 'ee', rate: 0.7, formants: [280, 2250, 2900], description: 'Âm /iː/ dài' },
+
+  'p-i-short': { isolatedPrompt: 'ih', rate: 0.95, formants: [400, 1900, 2600], description: 'Âm /ɪ/ ngắn' },
+  '/ɪ/': { isolatedPrompt: 'ih', rate: 0.95, formants: [400, 1900, 2600], description: 'Âm /ɪ/ ngắn' },
+  'ɪ': { isolatedPrompt: 'ih', rate: 0.95, formants: [400, 1900, 2600], description: 'Âm /ɪ/ ngắn' },
+
+  'p-e': { isolatedPrompt: 'eh', rate: 0.9, formants: [550, 1800, 2500], description: 'Âm /e/ ngắn' },
+  '/e/': { isolatedPrompt: 'eh', rate: 0.9, formants: [550, 1800, 2500], description: 'Âm /e/ ngắn' },
+  'e': { isolatedPrompt: 'eh', rate: 0.9, formants: [550, 1800, 2500], description: 'Âm /e/ ngắn' },
+
+  'p-ae': { isolatedPrompt: 'aa', rate: 0.85, formants: [700, 1700, 2450], description: 'Âm /æ/ mở rộng' },
+  '/æ/': { isolatedPrompt: 'aa', rate: 0.85, formants: [700, 1700, 2450], description: 'Âm /æ/ mở rộng' },
+  'æ': { isolatedPrompt: 'aa', rate: 0.85, formants: [700, 1700, 2450], description: 'Âm /æ/ mở rộng' },
+
+  'p-a-long': { isolatedPrompt: 'aah', rate: 0.7, formants: [750, 1100, 2500], description: 'Âm /ɑː/ trầm dài' },
+  '/ɑː/': { isolatedPrompt: 'aah', rate: 0.7, formants: [750, 1100, 2500], description: 'Âm /ɑː/ trầm dài' },
+  'ɑː': { isolatedPrompt: 'aah', rate: 0.7, formants: [750, 1100, 2500], description: 'Âm /ɑː/ trầm dài' },
+
+  // Short O (box, hot, lot) - /ɒ/
+  'p-short-o': { isolatedPrompt: 'ah', rate: 0.85, formants: [600, 900, 2550], description: 'Âm /ɒ/ tròn môi ngắn' },
+  'p-o-short': { isolatedPrompt: 'ah', rate: 0.85, formants: [600, 900, 2550], description: 'Âm /ɒ/ tròn môi ngắn' },
+  '/ɒ/': { isolatedPrompt: 'ah', rate: 0.85, formants: [600, 900, 2550], description: 'Âm /ɒ/ tròn môi ngắn' },
+  'ɒ': { isolatedPrompt: 'ah', rate: 0.85, formants: [600, 900, 2550], description: 'Âm /ɒ/ tròn môi ngắn' },
+
+  // Long O (door, walk, law) - /ɔː/
+  'p-long-o': { isolatedPrompt: 'awe', rate: 0.75, formants: [450, 800, 2600], description: 'Âm /ɔː/ dài' },
+  'p-o-long': { isolatedPrompt: 'awe', rate: 0.75, formants: [450, 800, 2600], description: 'Âm /ɔː/ dài' },
+  '/ɔː/': { isolatedPrompt: 'awe', rate: 0.75, formants: [450, 800, 2600], description: 'Âm /ɔː/ dài' },
+  'ɔː': { isolatedPrompt: 'awe', rate: 0.75, formants: [450, 800, 2600], description: 'Âm /ɔː/ dài' },
+
+  // Short U (book, good, put) - /ʊ/
+  'p-short-u': { isolatedPrompt: 'ooh', rate: 0.95, formants: [450, 1100, 2300], description: 'Âm /ʊ/ thả lỏng' },
+  'p-u-short': { isolatedPrompt: 'ooh', rate: 0.95, formants: [450, 1100, 2300], description: 'Âm /ʊ/ thả lỏng' },
+  '/ʊ/': { isolatedPrompt: 'ooh', rate: 0.95, formants: [450, 1100, 2300], description: 'Âm /ʊ/ thả lỏng' },
+  'ʊ': { isolatedPrompt: 'ooh', rate: 0.95, formants: [450, 1100, 2300], description: 'Âm /ʊ/ thả lỏng' },
+
+  // Long U (blue, food) - /uː/
+  'p-long-u': { isolatedPrompt: 'ooo', rate: 0.7, formants: [300, 870, 2250], description: 'Âm /uː/ chu môi dài' },
+  'p-u-long': { isolatedPrompt: 'ooo', rate: 0.7, formants: [300, 870, 2250], description: 'Âm /uː/ chu môi dài' },
+  '/uː/': { isolatedPrompt: 'ooo', rate: 0.7, formants: [300, 870, 2250], description: 'Âm /uː/ chu môi dài' },
+  'uː': { isolatedPrompt: 'ooo', rate: 0.7, formants: [300, 870, 2250], description: 'Âm /uː/ chu môi dài' },
+
+  // Wedge / Short U (cup, love) - /ʌ/
+  'p-wedge': { isolatedPrompt: 'uh', rate: 1.0, formants: [650, 1200, 2550], description: 'Âm /ʌ/ bật hơi' },
+  '/ʌ/': { isolatedPrompt: 'uh', rate: 1.0, formants: [650, 1200, 2550], description: 'Âm /ʌ/ bật hơi' },
+  'ʌ': { isolatedPrompt: 'uh', rate: 1.0, formants: [650, 1200, 2550], description: 'Âm /ʌ/ bật hơi' },
+
+  // Long Er / Nurse (bird, work) - /ɜː/
+  'p-er-long': { isolatedPrompt: 'err', rate: 0.75, formants: [500, 1350, 1700], description: 'Âm /ɜː/ uốn lưỡi' },
+  'p-schwa-long': { isolatedPrompt: 'err', rate: 0.75, formants: [500, 1350, 1700], description: 'Âm /ɜː/ uốn lưỡi' },
+  '/ɜː/': { isolatedPrompt: 'err', rate: 0.75, formants: [500, 1350, 1700], description: 'Âm /ɜː/ uốn lưỡi' },
+  'ɜː': { isolatedPrompt: 'err', rate: 0.75, formants: [500, 1350, 1700], description: 'Âm /ɜː/ uốn lưỡi' },
+
+  // Schwa (about, banana) - /ə/
+  'p-schwa': { isolatedPrompt: 'uh', rate: 1.15, formants: [500, 1500, 2500], description: 'Âm schwa /ə/ nhẹ' },
+  '/ə/': { isolatedPrompt: 'uh', rate: 1.15, formants: [500, 1500, 2500], description: 'Âm schwa /ə/ nhẹ' },
+  'ə': { isolatedPrompt: 'uh', rate: 1.15, formants: [500, 1500, 2500], description: 'Âm schwa /ə/ nhẹ' },
+
+  // Diphthongs (8)
+  'p-diph-ei': { isolatedPrompt: 'ay', rate: 0.8, description: 'Âm đôi /eɪ/' },
+  '/eɪ/': { isolatedPrompt: 'ay', rate: 0.8, description: 'Âm đôi /eɪ/' },
+  'eɪ': { isolatedPrompt: 'ay', rate: 0.8, description: 'Âm đôi /eɪ/' },
+
+  'p-diph-ai': { isolatedPrompt: 'eye', rate: 0.8, description: 'Âm đôi /aɪ/' },
+  '/aɪ/': { isolatedPrompt: 'eye', rate: 0.8, description: 'Âm đôi /aɪ/' },
+  'aɪ': { isolatedPrompt: 'eye', rate: 0.8, description: 'Âm đôi /aɪ/' },
+
+  'p-diph-oi': { isolatedPrompt: 'oy', rate: 0.8, description: 'Âm đôi /ɔɪ/' },
+  '/ɔɪ/': { isolatedPrompt: 'oy', rate: 0.8, description: 'Âm đôi /ɔɪ/' },
+  'ɔɪ': { isolatedPrompt: 'oy', rate: 0.8, description: 'Âm đôi /ɔɪ/' },
+
+  'p-diph-ou': { isolatedPrompt: 'oh', rate: 0.8, description: 'Âm đôi /əʊ/ /oʊ/' },
+  '/əʊ/': { isolatedPrompt: 'oh', rate: 0.8, description: 'Âm đôi /əʊ/' },
+  'əʊ': { isolatedPrompt: 'oh', rate: 0.8, description: 'Âm đôi /əʊ/' },
+  '/oʊ/': { isolatedPrompt: 'oh', rate: 0.8, description: 'Âm đôi /oʊ/' },
+  'oʊ': { isolatedPrompt: 'oh', rate: 0.8, description: 'Âm đôi /oʊ/' },
+
+  'p-diph-au': { isolatedPrompt: 'ow', rate: 0.8, description: 'Âm đôi /aʊ/' },
+  '/aʊ/': { isolatedPrompt: 'ow', rate: 0.8, description: 'Âm đôi /aʊ/' },
+  'aʊ': { isolatedPrompt: 'ow', rate: 0.8, description: 'Âm đôi /aʊ/' },
+
+  'p-diph-ia': { isolatedPrompt: 'ear', rate: 0.8, description: 'Âm đôi /ɪə/' },
+  'p-diph-ie': { isolatedPrompt: 'ear', rate: 0.8, description: 'Âm đôi /ɪə/' },
+  '/ɪə/': { isolatedPrompt: 'ear', rate: 0.8, description: 'Âm đôi /ɪə/' },
+  'ɪə': { isolatedPrompt: 'ear', rate: 0.8, description: 'Âm đôi /ɪə/' },
+
+  'p-diph-ea': { isolatedPrompt: 'air', rate: 0.8, description: 'Âm đôi /eə/' },
+  'p-diph-ee': { isolatedPrompt: 'air', rate: 0.8, description: 'Âm đôi /eə/' },
+  '/eə/': { isolatedPrompt: 'air', rate: 0.8, description: 'Âm đôi /eə/' },
+  'eə': { isolatedPrompt: 'air', rate: 0.8, description: 'Âm đôi /eə/' },
+
+  'p-diph-ua': { isolatedPrompt: 'cure', rate: 0.8, description: 'Âm đôi /ʊə/' },
+  'p-diph-ue': { isolatedPrompt: 'cure', rate: 0.8, description: 'Âm đôi /ʊə/' },
+  '/ʊə/': { isolatedPrompt: 'cure', rate: 0.8, description: 'Âm đôi /ʊə/' },
+  'ʊə': { isolatedPrompt: 'cure', rate: 0.8, description: 'Âm đôi /ʊə/' },
+
+  // Consonants (24)
+  // Stops / Plosives
+  'p-p': { isolatedPrompt: 'puh', rate: 1.1, description: 'Âm bật môi /p/' },
+  '/p/': { isolatedPrompt: 'puh', rate: 1.1, description: 'Âm bật môi /p/' },
+  'p': { isolatedPrompt: 'puh', rate: 1.1, description: 'Âm bật môi /p/' },
+
+  'p-b': { isolatedPrompt: 'buh', rate: 1.1, description: 'Âm hữu thanh /b/' },
+  '/b/': { isolatedPrompt: 'buh', rate: 1.1, description: 'Âm hữu thanh /b/' },
+  'b': { isolatedPrompt: 'buh', rate: 1.1, description: 'Âm hữu thanh /b/' },
+
+  'p-t': { isolatedPrompt: 'tuh', rate: 1.1, description: 'Âm bật răng /t/' },
+  '/t/': { isolatedPrompt: 'tuh', rate: 1.1, description: 'Âm bật răng /t/' },
+  't': { isolatedPrompt: 'tuh', rate: 1.1, description: 'Âm bật răng /t/' },
+
+  'p-d': { isolatedPrompt: 'duh', rate: 1.1, description: 'Âm hữu thanh /d/' },
+  '/d/': { isolatedPrompt: 'duh', rate: 1.1, description: 'Âm hữu thanh /d/' },
+  'd': { isolatedPrompt: 'duh', rate: 1.1, description: 'Âm hữu thanh /d/' },
+
+  'p-k': { isolatedPrompt: 'kuh', rate: 1.1, description: 'Âm ngạc mềm /k/' },
+  '/k/': { isolatedPrompt: 'kuh', rate: 1.1, description: 'Âm ngạc mềm /k/' },
+  'k': { isolatedPrompt: 'kuh', rate: 1.1, description: 'Âm ngạc mềm /k/' },
+
+  'p-g': { isolatedPrompt: 'guh', rate: 1.1, description: 'Âm ngạc mềm /ɡ/' },
+  '/ɡ/': { isolatedPrompt: 'guh', rate: 1.1, description: 'Âm ngạc mềm /ɡ/' },
+  'ɡ': { isolatedPrompt: 'guh', rate: 1.1, description: 'Âm ngạc mềm /ɡ/' },
+  '/g/': { isolatedPrompt: 'guh', rate: 1.1, description: 'Âm ngạc mềm /g/' },
+  'g': { isolatedPrompt: 'guh', rate: 1.1, description: 'Âm ngạc mềm /g/' },
+
+  // Fricatives
+  'p-f': { isolatedPrompt: 'fuh', rate: 0.9, description: 'Âm răng môi /f/' },
+  '/f/': { isolatedPrompt: 'fuh', rate: 0.9, description: 'Âm răng môi /f/' },
+  'f': { isolatedPrompt: 'fuh', rate: 0.9, description: 'Âm răng môi /f/' },
+
+  'p-v': { isolatedPrompt: 'vuh', rate: 0.9, description: 'Âm răng môi /v/' },
+  '/v/': { isolatedPrompt: 'vuh', rate: 0.9, description: 'Âm răng môi /v/' },
+  'v': { isolatedPrompt: 'vuh', rate: 0.9, description: 'Âm răng môi /v/' },
+
+  'p-theta': { isolatedPrompt: 'thhh', rate: 0.85, description: 'Âm th thè lưỡi /θ/' },
+  'p-th-voiceless': { isolatedPrompt: 'thhh', rate: 0.85, description: 'Âm th thè lưỡi /θ/' },
+  '/θ/': { isolatedPrompt: 'thhh', rate: 0.85, description: 'Âm th thè lưỡi /θ/' },
+  'θ': { isolatedPrompt: 'thhh', rate: 0.85, description: 'Âm th thè lưỡi /θ/' },
+
+  'p-eth': { isolatedPrompt: 'the', rate: 0.9, description: 'Âm th rung /ð/' },
+  'p-th-voiced': { isolatedPrompt: 'the', rate: 0.9, description: 'Âm th rung /ð/' },
+  '/ð/': { isolatedPrompt: 'the', rate: 0.9, description: 'Âm th rung /ð/' },
+  'ð': { isolatedPrompt: 'the', rate: 0.9, description: 'Âm th rung /ð/' },
+
+  'p-s': { isolatedPrompt: 'sss', rate: 0.85, description: 'Âm xì hơi /s/' },
+  '/s/': { isolatedPrompt: 'sss', rate: 0.85, description: 'Âm xì hơi /s/' },
+  's': { isolatedPrompt: 'sss', rate: 0.85, description: 'Âm xì hơi /s/' },
+
+  'p-z': { isolatedPrompt: 'zzz', rate: 0.85, description: 'Âm rung /z/' },
+  '/z/': { isolatedPrompt: 'zzz', rate: 0.85, description: 'Âm rung /z/' },
+  'z': { isolatedPrompt: 'zzz', rate: 0.85, description: 'Âm rung /z/' },
+
+  'p-esh': { isolatedPrompt: 'shhh', rate: 0.85, description: 'Âm suýt tròn môi /ʃ/' },
+  'p-sh': { isolatedPrompt: 'shhh', rate: 0.85, description: 'Âm suýt tròn môi /ʃ/' },
+  '/ʃ/': { isolatedPrompt: 'shhh', rate: 0.85, description: 'Âm suýt tròn môi /ʃ/' },
+  'ʃ': { isolatedPrompt: 'shhh', rate: 0.85, description: 'Âm suýt tròn môi /ʃ/' },
+
+  'p-ezh': { isolatedPrompt: 'zhe', rate: 0.85, description: 'Âm rung /ʒ/' },
+  'p-zh': { isolatedPrompt: 'zhe', rate: 0.85, description: 'Âm rung /ʒ/' },
+  '/ʒ/': { isolatedPrompt: 'zhe', rate: 0.85, description: 'Âm rung /ʒ/' },
+  'ʒ': { isolatedPrompt: 'zhe', rate: 0.85, description: 'Âm rung /ʒ/' },
+
+  'p-h': { isolatedPrompt: 'huh', rate: 0.9, description: 'Âm thanh hầu /h/' },
+  '/h/': { isolatedPrompt: 'huh', rate: 0.9, description: 'Âm thanh hầu /h/' },
+  'h': { isolatedPrompt: 'huh', rate: 0.9, description: 'Âm thanh hầu /h/' },
+
+  // Affricates
+  'p-tch': { isolatedPrompt: 'chuh', rate: 1.0, description: 'Âm bật tắc xát /tʃ/' },
+  'p-ch': { isolatedPrompt: 'chuh', rate: 1.0, description: 'Âm bật tắc xát /tʃ/' },
+  '/tʃ/': { isolatedPrompt: 'chuh', rate: 1.0, description: 'Âm bật tắc xát /tʃ/' },
+  'tʃ': { isolatedPrompt: 'chuh', rate: 1.0, description: 'Âm bật tắc xát /tʃ/' },
+
+  'p-dzh': { isolatedPrompt: 'juh', rate: 1.0, description: 'Âm tắc xát rung /dʒ/' },
+  '/dʒ/': { isolatedPrompt: 'juh', rate: 1.0, description: 'Âm tắc xát rung /dʒ/' },
+  'dʒ': { isolatedPrompt: 'juh', rate: 1.0, description: 'Âm tắc xát rung /dʒ/' },
+
+  // Nasals
+  'p-m': { isolatedPrompt: 'mmm', rate: 0.85, description: 'Âm mũi môi /m/' },
+  '/m/': { isolatedPrompt: 'mmm', rate: 0.85, description: 'Âm mũi môi /m/' },
+  'm': { isolatedPrompt: 'mmm', rate: 0.85, description: 'Âm mũi môi /m/' },
+
+  'p-n': { isolatedPrompt: 'nnn', rate: 0.85, description: 'Âm mũi răng /n/' },
+  '/n/': { isolatedPrompt: 'nnn', rate: 0.85, description: 'Âm mũi răng /n/' },
+  'n': { isolatedPrompt: 'nnn', rate: 0.85, description: 'Âm mũi răng /n/' },
+
+  'p-eng': { isolatedPrompt: 'ung', rate: 0.85, description: 'Âm mũi ngạc /ŋ/' },
+  'p-ng': { isolatedPrompt: 'ung', rate: 0.85, description: 'Âm mũi ngạc /ŋ/' },
+  '/ŋ/': { isolatedPrompt: 'ung', rate: 0.85, description: 'Âm mũi ngạc /ŋ/' },
+  'ŋ': { isolatedPrompt: 'ung', rate: 0.85, description: 'Âm mũi ngạc /ŋ/' },
+
+  // Approximants
+  'p-l': { isolatedPrompt: 'luh', rate: 0.9, description: 'Âm cạnh lưỡi /l/' },
+  '/l/': { isolatedPrompt: 'luh', rate: 0.9, description: 'Âm cạnh lưỡi /l/' },
+  'l': { isolatedPrompt: 'luh', rate: 0.9, description: 'Âm cạnh lưỡi /l/' },
+
+  'p-r': { isolatedPrompt: 'ruh', rate: 0.9, description: 'Âm tiếp cận /r/' },
+  '/r/': { isolatedPrompt: 'ruh', rate: 0.9, description: 'Âm tiếp cận /r/' },
+  'r': { isolatedPrompt: 'ruh', rate: 0.9, description: 'Âm tiếp cận /r/' },
+
+  'p-w': { isolatedPrompt: 'wuh', rate: 0.9, description: 'Âm bán nguyên âm /w/' },
+  '/w/': { isolatedPrompt: 'wuh', rate: 0.9, description: 'Âm bán nguyên âm /w/' },
+  'w': { isolatedPrompt: 'wuh', rate: 0.9, description: 'Âm bán nguyên âm /w/' },
+
+  'p-j': { isolatedPrompt: 'yuh', rate: 0.9, description: 'Âm bán nguyên âm /j/' },
+  '/j/': { isolatedPrompt: 'yuh', rate: 0.9, description: 'Âm bán nguyên âm /j/' },
+  'j': { isolatedPrompt: 'yuh', rate: 0.9, description: 'Âm bán nguyên âm /j/' },
+};
+
 class AudioService {
   private synth: SpeechSynthesis | null = null;
   private audioContext: AudioContext | null = null;
@@ -74,6 +293,35 @@ class AudioService {
     }
 
     this.synth.speak(utterance);
+  }
+
+  // Play isolated phoneme sound (Âm vị cô lập / Isolated Sound)
+  public playPhonemeSound(
+    symbolOrId: string,
+    accent: AccentType = 'UK',
+    speed: number = 1.0,
+    onStart?: () => void,
+    onEnd?: () => void
+  ): void {
+    const mapEntry = PHONEME_AUDIO_MAP[symbolOrId] || PHONEME_AUDIO_MAP[symbolOrId.replace(/[\/\[\]]/g, '')];
+    const prompt = mapEntry ? mapEntry.isolatedPrompt : symbolOrId.replace(/[\/\[\]ː:]/g, '');
+    const rate = mapEntry?.rate ? mapEntry.rate * speed : 0.85 * speed;
+
+    this.speak(prompt, accent, rate, onStart, onEnd);
+  }
+
+  // Play sequence: Isolated Phoneme Sound followed by Sample Word
+  public playPhonemeSequence(
+    symbolOrId: string,
+    sampleWord: string,
+    accent: AccentType = 'UK',
+    onEnd?: () => void
+  ): void {
+    this.playPhonemeSound(symbolOrId, accent, 0.85, undefined, () => {
+      setTimeout(() => {
+        this.speak(sampleWord, accent, 0.9, undefined, onEnd);
+      }, 350);
+    });
   }
 
   public stopSpeaking(): void {

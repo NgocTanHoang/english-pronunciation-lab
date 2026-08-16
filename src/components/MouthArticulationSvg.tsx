@@ -212,7 +212,7 @@ export const MouthArticulationSvg: React.FC<MouthArticulationSvgProps> = ({ phon
       <div className="w-full mt-3 grid grid-cols-2 gap-2 text-xs">
         <div className="bg-white rounded-lg p-2.5 border border-slate-200 shadow-2xs">
           <span className="text-slate-500 block mb-0.5 font-medium">Vị trí môi & hàm:</span>
-          <span className="text-blue-700 font-bold">{phoneme.mouthDescription.slice(0, 45)}...</span>
+          <span className="text-blue-700 font-bold">{(phoneme.mouthDescription || '').slice(0, 45)}...</span>
         </div>
         <div className="bg-white rounded-lg p-2.5 border border-slate-200 shadow-2xs">
           <span className="text-slate-500 block mb-0.5 font-medium">{isVowel ? 'Vị trí lưỡi:' : 'Điểm phát âm:'}</span>
