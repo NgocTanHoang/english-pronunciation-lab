@@ -1,0 +1,6 @@
+{
+  "name": "PhonoCraft - English Phonetics & Pronunciation Master",
+  "description": "Comprehensive English pronunciation learning platform featuring interactive IPA chart, mouth articulation guides, minimal pairs, word & sentence stress, connected speech, recording analysis, spaced repetition, and diagnostic assessments.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
